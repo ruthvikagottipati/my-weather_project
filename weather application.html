@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Weather App</title>
+
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+   <style>
+      h1 {
+         color: rgb(168, 129, 168);
+         text-align: center;
+      }
+
+      .weather-card {
+         width: 60%;
+         box-shadow: 0px 10px 10px rgb(201, 200, 106);
+         margin: auto;
+         padding: 5%;
+         background: linear-gradient(rgb(172, 70, 70), pink, rgb(87, 178, 146));
+         border-radius: 10px;
+      }
+
+      .search {
+         width: 100%;
+         margin: 30px auto;
+         display: flex;
+         justify-content: center;
+      }
+
+      .search input {
+         padding: 10px;
+         font-size: 20px;
+         width: 50%;
+         border: 1px solid black;
+         border-radius: 10px 0 0 10px;
+         outline: none;
+      }
+
+      .search i {
+         padding: 12px;
+         font-size: 22px;
+         border: 1px solid black;
+         border-left: none;
+         border-radius: 0 10px 10px 0;
+         background: black;
+         color: aqua;
+         cursor: pointer;
+      }
+
+      .weather-img {
+         display: flex;
+         justify-content: center;
+         margin-top: 20px;
+      }
+
+      .weather-img img {
+         width: 100px;
+      }
+
+      .temperature {
+         text-align: center;
+         font-size: 30px;
+         margin-top: 20px;
+      }
+
+      .card {
+         display: flex;
+         justify-content: center;
+         gap: 30px;
+         margin-top: 20px;
+         font-size: 20px;
+      }
+      /*mobile response*/
+      .search{
+         width: 98%;
+         font-size: 16px;
+      }
+      .templates{
+         display: block;
+      }
+   </style>
+   
+</head>
+
+<body>
+   <h1><i>Weather</i></h1>
+
+   <div class="weather-card">
+      <div class="search">
+         <input type="search" class="search-input" placeholder="Search city...">
+         <i class="fa fa-search"></i>
+      </div>
+
+      <div class="weather-img">
+         <img src="images/sunimage2.png" class="img-icon" alt="weather">
+      </div>
+
+      <div class="temperature">-- °C</div>
+
+      <div class="card">
+         <div class="humidity">Humidity: --%</div>
+         <div class="windspeed">Wind: -- km/hr</div>
+      </div>
+   </div>
+
+<script>
+   const searchInput = document.querySelector(".search-input");
+   const searchIcon = document.querySelector(".fa-search");
+   const temperature = document.querySelector(".temperature");
+   const humidity = document.querySelector(".humidity");
+   const windspeed = document.querySelector(".windspeed");
+   const image = document.querySelector(".img-icon");
+
+   const apiKey = "50b5ef7018139d12924741d0b29a786d";
+   const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+   searchIcon.addEventListener("click", () => {
+      if (searchInput.value !== "") {
+         weatherReport(searchInput.value);
+      }
+   });
+
+   function weatherReport(city) {
+      fetch(apiUrl + city + "&appid=" + apiKey)
+         .then(response => {
+            if (!response.ok) {
+               throw new Error("City not found");
+            }
+            return response.json();
+         })
+         .then(data => {
+            temperature.innerHTML = Math.round(data.main.temp) + " °C";
+            humidity.innerHTML = "Humidity: " + data.main.humidity + "%";
+            windspeed.innerHTML = "Wind: " + data.wind.speed + " km/hr";
+
+            const weather = data.weather[0].main;
+
+            if (weather === "Clear") {
+               image.src = "images/sunny.webp";
+            } else if (weather === "Clouds") {
+               image.src = "images/cloudy.png";
+            } else if (weather === "Rain") {
+               image.src = "images/rainy.png";
+            } else {
+               image.src = "images/sunimage2.png";
+            }
+         })
+         .catch(() => {
+            alert("City not found!");
+         });
+   }
+</script>
+</body>
+</html>
